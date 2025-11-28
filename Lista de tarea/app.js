@@ -34,6 +34,7 @@ function agregarTarea() {
 
     // Agregar la tarea a la lista
     listaDeTarea.appendChild(tareaNueva);   // corregido: faltaba pasar tareaNueva
+    input.value = ""
 
 
   } else {
