@@ -1,22 +1,23 @@
 const boton = document.querySelector('button');
 const color = document.getElementById('color');
+const colorArriba = document.getElementById('arriba')
+const colorAbajo = document.getElementById('abajo')
 
-function generarHex() {
-    let hex = "#";
-    const caracteres = "0123456789ABCDEF";
+
+function randomHexColorGenerator() {
+    let digitos = '0123456789abcdef';
+    let colorHex = '#'
+
     for (let i = 0; i < 6; i++) {
-        hex += caracteres[Math.floor(Math.random() * 16)];
+        let indiceAleatotio = Math.floor(Math.random() *16)
+        colorHex += digitos[indiceAleatotio]
     }
-    return hex;
+    return colorHex;
 }
 
-boton.addEventListener("click", () => {
-    const colorArriba = generarHex();
-    const colorAbajo = generarHex();
-
-    // Aplica los colores a la pantalla dividida
-    document.body.style.background = `linear-gradient(${colorArriba} 50%, ${colorAbajo} 50%)`;
-
-    // Muestra los códigos en pantalla
-    textoColor.textContent = `${colorArriba} - ${colorAbajo}`;
-});
+boton.addEventListener('click', function() {
+    colorArriba.style.backgroundColor = colorAbajo.style.backgroundColor
+    let colorAleatorio = randomHexColorGenerator()
+    color.textContent = colorAleatorio
+    colorAbajo.style.backgroundColor = colorAleatorio
+})
